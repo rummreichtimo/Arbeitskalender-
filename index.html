@@ -12,6 +12,7 @@
   --warn:#A66208; --warn-soft:#FAEEDB; --warn-ink:#8A5207;
   --high:#B94E12; --high-soft:#FBE7DA; --high-ink:#9E420F;
   --over:#B32D26; --over-soft:#FAE2E0; --over-ink:#94241E;
+  --sick:#6A4FB3; --sick-soft:#EEE9FA; --sick-ink:#553C9A; --on-sick:#FFFFFF;
   --seg-empty:#D6E0E5;
   --toast-bg:#0F1A21; --toast-fg:#EDF1F3; --toast-acc:#6BD3E4;
   --shadow-1:0 1px 2px rgba(15,26,33,.05), 0 1px 1px rgba(15,26,33,.04);
@@ -31,6 +32,8 @@
     --warn:#DFA44C; --warn-soft:#372A13; --warn-ink:#EFC07A;
     --high:#EF8A54; --high-soft:#3D2210; --high-ink:#F7AE84;
     --over:#EF7E76; --over-soft:#3A1A18; --over-ink:#F7A9A3;
+    --sick:#A993F0; --sick-soft:#2A2340; --sick-ink:#C7B8F7; --on-sick:#1B1430;
+    color-scheme:dark;
     --seg-empty:#25313A;
     --toast-bg:#E4EBF0; --toast-fg:#0F1A21; --toast-acc:#07606F;
     --shadow-1:0 1px 2px rgba(0,0,0,.4);
@@ -46,6 +49,8 @@
   --warn:#DFA44C; --warn-soft:#372A13; --warn-ink:#EFC07A;
   --high:#EF8A54; --high-soft:#3D2210; --high-ink:#F7AE84;
   --over:#EF7E76; --over-soft:#3A1A18; --over-ink:#F7A9A3;
+    --sick:#A993F0; --sick-soft:#2A2340; --sick-ink:#C7B8F7; --on-sick:#1B1430;
+    color-scheme:dark;
   --seg-empty:#25313A;
   --toast-bg:#E4EBF0; --toast-fg:#0F1A21; --toast-acc:#07606F;
   --shadow-1:0 1px 2px rgba(0,0,0,.4);
@@ -153,6 +158,7 @@ main{display:flex;flex-direction:column;gap:14px}
 .tile-lab svg{color:var(--tile-c,var(--faint))}
 .tile-val{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:clamp(19px,5.2vw,24px);font-weight:600;letter-spacing:-.03em;line-height:1;color:var(--tile-c,var(--ink))}
 .tile-val small{font-size:12px;font-weight:500;color:var(--faint);letter-spacing:0;margin-left:1px}
+.tile-sub{font-family:var(--mono);font-size:11px;font-weight:500;color:var(--sick-ink);white-space:nowrap}
 
 /* ---------- calendar ---------- */
 .cal{padding:14px 12px 12px}
@@ -176,11 +182,17 @@ main{display:flex;flex-direction:column;gap:14px}
 .day-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:color-mix(in srgb,var(--accent) 20%, transparent)}
 .day-bar i{display:block;height:100%;background:var(--accent)}
 .day-note{position:absolute;top:5px;right:5px;width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:.65}
+.day.sick{background:var(--sick-soft);border-color:color-mix(in srgb,var(--sick) 42%, transparent)}
+.day.sick:hover{background:var(--sick-soft);border-color:var(--sick)}
+.day.sick .day-n{color:var(--sick-ink);font-weight:600}
+.day.sick .day-note{background:var(--sick)}
+.day-s{display:flex;align-items:center;gap:3px;font-family:var(--mono);font-size:10.5px;font-weight:600;color:var(--sick-ink);letter-spacing:-.01em;line-height:1.1;white-space:nowrap}
 .cal-legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:11px;padding-top:10px;border-top:1px solid var(--line-soft)}
 .lg{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--muted)}
 .lg-sw{width:13px;height:13px;border-radius:4px;border:1px solid var(--line);background:var(--surface-2)}
 .lg-sw.has{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 42%, transparent)}
 .lg-sw.today{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.lg-sw.sick{background:var(--sick-soft);border-color:color-mix(in srgb,var(--sick) 42%, transparent)}
 
 /* ---------- entries ---------- */
 .entries{padding:14px 16px 4px}
@@ -200,6 +212,8 @@ main{display:flex;flex-direction:column;gap:14px}
 .e-hours{grid-area:hours;text-align:right;font-family:var(--mono);font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .e-hours small{display:block;font-size:10.5px;font-weight:400;color:var(--faint);letter-spacing:0}
 .e-note{grid-area:note;font-size:12px;color:var(--muted);padding-top:3px;overflow-wrap:anywhere}
+.e-sick{grid-column:2 / 5;grid-row:1;justify-self:start;display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:11.5px;font-weight:600;color:var(--sick-ink);background:var(--sick-soft);border-radius:999px;padding:3px 10px 3px 7px}
+.e-hours.is-sick{color:var(--faint)}
 .e-open{position:absolute;inset:0 38px 0 0;border:0;background:transparent;border-radius:8px}
 .e-open:hover{background:color-mix(in srgb,var(--accent) 7%, transparent)}
 .e-del{grid-area:del;position:relative;z-index:1;width:32px;height:32px;border-radius:8px;border:1px solid transparent;background:transparent;display:grid;place-items:center;color:var(--faint);justify-self:end;transition:color .15s,background .15s}
@@ -284,6 +298,15 @@ input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--a
 .err{margin-top:11px;font-size:13px;color:var(--over);font-weight:500;display:flex;gap:7px;align-items:center}
 .sheet-actions{display:flex;gap:9px;margin-top:17px}
 .sheet-actions .btn-pri{flex:1 1 auto}
+.sheet-alt{display:flex;flex-direction:column;gap:7px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line-soft)}
+.sheet-alt .btn{width:100%}
+.btn-sick{color:var(--sick-ink);background:var(--sick-soft);border-color:color-mix(in srgb,var(--sick) 45%, transparent)}
+.btn-sick:hover{border-color:var(--sick)}
+.alt-hint{font-size:12.5px;color:var(--muted);text-align:center}
+.sick-card{display:flex;gap:12px;align-items:center;padding:14px;margin-bottom:14px;border-radius:var(--r-ctl);background:var(--sick-soft);border:1px solid color-mix(in srgb,var(--sick) 35%, transparent);color:var(--sick-ink)}
+.sick-ic{width:40px;height:40px;border-radius:10px;background:var(--sick);color:var(--on-sick);display:grid;place-items:center;flex:none}
+.sick-t{font-weight:600;font-size:15px}
+.sick-d{font-size:13px;opacity:.9;margin-top:1px}
 
 /* ---------- toast ---------- */
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));z-index:80;display:flex;align-items:center;gap:12px;background:var(--toast-bg);color:var(--toast-fg);padding:11px 14px;border-radius:11px;box-shadow:var(--shadow-2);font-size:13.5px;font-weight:500;max-width:calc(100vw - 32px)}
@@ -308,6 +331,7 @@ input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--a
   .cal-grid{gap:3px;grid-template-columns:22px repeat(7,minmax(0,1fr))}
   .day-t{display:none}
   .dh-u{display:none}
+  .ds-t{display:none}
   .day{padding:4px}
   .e-pause.none{display:none}
 }
@@ -385,6 +409,7 @@ input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--a
       <div class="tile">
         <span class="tile-lab"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Arbeitstage</span>
         <span class="tile-val" id="tDays">0<small> Tage</small></span>
+        <span class="tile-sub" id="tSick" hidden></span>
       </div>
     </section>
 
@@ -393,6 +418,7 @@ input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--a
       <div class="cal-grid" id="calGrid"></div>
       <div class="cal-legend">
         <span class="lg"><span class="lg-sw has"></span>Arbeitszeit eingetragen</span>
+        <span class="lg"><span class="lg-sw sick"></span>Krank</span>
         <span class="lg"><span class="lg-sw"></span>Kein Eintrag</span>
         <span class="lg"><span class="lg-sw today"></span>Heute</span>
         <span class="lg"><span style="font-family:var(--mono);font-size:10px;color:var(--faint)">KW</span>Kalenderwoche</span>
@@ -450,7 +476,7 @@ input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--a
     </section>
   </main>
 
-  <p class="foot">Arbeitszeiten werden automatisch berechnet: Bis − Von − Pause. Nachtschichten über Mitternacht werden korrekt gezählt.</p>
+  <p class="foot">Arbeitszeiten werden automatisch berechnet: Bis − Von − Pause. Nachtschichten über Mitternacht werden korrekt gezählt. Krankheitstage zählen 0 Stunden.</p>
 </div>
 
 <div id="sheetSlot"></div>
@@ -510,7 +536,7 @@ function toMin(t){
 }
 /** Arbeitszeit in Minuten: Bis − Von − Pause, über Mitternacht hinweg */
 function durMin(entry){
-  if (!entry) return 0;
+  if (!entry || entry.sick) return 0;                    // Krankheitstag zählt 0 Stunden
   var a = toMin(entry.from), b = toMin(entry.to);
   if (a === null || b === null) return 0;
   var span = b - a;
@@ -558,7 +584,8 @@ var ICON = {
   warn:  '<path d="M10.3 3.9 1.9 18a2 2 0 0 0 1.7 3h16.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4.5"/><path d="M12 17.2h.01"/>',
   trash: '<path d="M3 6h18M8 6V4.5A1.5 1.5 0 0 1 9.5 3h5A1.5 1.5 0 0 1 16 4.5V6m3 0v14a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20V6"/>',
   close: '<path d="M18 6 6 18M6 6l12 12"/>',
-  check: '<path d="M20 6 9 17l-5-5"/>'
+  check: '<path d="M20 6 9 17l-5-5"/>',
+  sick:  '<path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/><path d="M11.5 17.5v-6"/>'
 };
 
 /* ======================= Speicherung: lokal ======================= */
@@ -628,17 +655,19 @@ function pushSettings(){
    wandert, muss deshalb eine eigene Kopie sein – sonst schlägt jeder spätere
    Schreibzugriff fehl. */
 function cloneEntry(e){
-  return { from: String(e.from || ""), to: String(e.to || ""),
-           pause: Number(e.pause) || 0,
-           note: typeof e.note === "string" ? e.note : "",
-           t: Number(e.t) || 0 };
+  var o = { from: String(e.from || ""), to: String(e.to || ""),
+            pause: Number(e.pause) || 0,
+            note: typeof e.note === "string" ? e.note : "",
+            t: Number(e.t) || 0 };
+  if (e.sick === true) o.sick = true;                // Krankmeldung: keine Zeiten, 0 Stunden
+  return o;
 }
 function normalizeMonth(d){
   var out = { days:{}, del:{}, updatedAt: Number(d && d.updatedAt) || 0 };
   var sd = (d && d.days && typeof d.days === "object") ? d.days : {};
   Object.keys(sd).forEach(function(k){
     var e = sd[k];
-    if (e && typeof e === "object" && e.from && e.to) out.days[k] = cloneEntry(e);
+    if (e && typeof e === "object" && (e.sick === true || (e.from && e.to))) out.days[k] = cloneEntry(e);
   });
   var sx = (d && d.del && typeof d.del === "object") ? d.del : {};
   Object.keys(sx).forEach(function(k){
@@ -758,6 +787,17 @@ function monthMinutes(y,m){
   Object.keys(d).forEach(function(k){ t += durMin(d[k]); });
   return t;
 }
+function sickCount(y,m){
+  var d = monthDays(y,m);
+  return Object.keys(d).filter(function(k){ return d[k] && d[k].sick; }).length;
+}
+function delMsg(k, old){
+  return (old && old.sick ? "Krankmeldung vom " + fmtDateFull(k) + " zurückgenommen."
+                          : "Eintrag vom " + fmtDateFull(k) + " gelöscht.");
+}
+function restoreMsg(old){
+  return old && old.sick ? "Krankmeldung wiederhergestellt." : "Eintrag wiederhergestellt.";
+}
 function setEntry(key, entry){
   var mk = key.slice(0,7);
   var rec = ensureMonth(mk);
@@ -855,6 +895,10 @@ function renderHeader(){
   $("tDays").innerHTML = "";
   $("tDays").appendChild(document.createTextNode(String(nDays)));
   $("tDays").appendChild(el("small", null, nDays === 1 ? " Tag" : " Tage"));
+
+  var nSick = sickCount(S.y, S.m), ts = $("tSick");
+  ts.hidden = !nSick;
+  ts.textContent = nSick ? "+ " + nSick + (nSick === 1 ? " Tag krank" : " Tage krank") : "";
 }
 
 function buildGauge(hours, limit){
@@ -972,7 +1016,15 @@ function renderCalendar(){
     var mins = durMin(entry);
     var label = DOW_L[(i % 7)] + ", " + d + ". " + MONTHS[m] + " " + y;
 
-    if (entry && mins > 0){
+    if (entry && entry.sick){
+      btn.classList.add("sick");
+      var ds = el("span","day-s");
+      ds.innerHTML = svg(ICON.sick, 11, 2.3);
+      ds.appendChild(el("span","ds-t","krank"));
+      btn.appendChild(ds);
+      if (entry.note) btn.appendChild(el("span","day-note"));
+      label += ": krankgemeldet. Zum Bearbeiten antippen.";
+    } else if (entry && mins > 0){
       btn.classList.add("has");
       var dh = el("span","day-h", fmtH(mins/60));
       dh.appendChild(el("i","dh-u"," h"));
@@ -1012,7 +1064,7 @@ function renderEntries(){
     var li = el("li");
     var box = el("div","empty");
     box.appendChild(el("b", null, "Noch keine Arbeitszeiten in " + MONTHS[S.m] + " " + S.y));
-    box.appendChild(document.createTextNode("Tippe oben im Kalender auf einen Tag, um „Von“ und „Bis“ einzutragen."));
+    box.appendChild(document.createTextNode("Tippe oben im Kalender auf einen Tag, um „Von“ und „Bis“ einzutragen oder dich krank zu melden."));
     li.appendChild(box);
     list.appendChild(li);
   } else {
@@ -1023,7 +1075,7 @@ function renderEntries(){
 
       var open = el("button","e-open");
       open.type = "button";
-      open.setAttribute("aria-label", fmtDateFull(k) + " bearbeiten");
+      open.setAttribute("aria-label", fmtDateFull(k) + (e.sick ? " (krank)" : "") + " bearbeiten");
       open.addEventListener("click", function(){ openSheet(k, open); });
       li.appendChild(open);
 
@@ -1033,13 +1085,20 @@ function renderEntries(){
       li.appendChild(date);
 
       var times = el("span","e-times");
-      times.appendChild(el("span","e-from", e.from || "–"));
-      times.appendChild(el("span","e-to", e.to || "–"));
-      times.appendChild(el("span","e-pause" + (e.pause ? "" : " none"), e.pause ? fmtPause(e.pause) : "–"));
+      if (e.sick){
+        var badge = el("span","e-sick");
+        badge.innerHTML = svg(ICON.sick, 12, 2.3);
+        badge.appendChild(document.createTextNode("Krank"));
+        times.appendChild(badge);
+      } else {
+        times.appendChild(el("span","e-from", e.from || "–"));
+        times.appendChild(el("span","e-to", e.to || "–"));
+        times.appendChild(el("span","e-pause" + (e.pause ? "" : " none"), e.pause ? fmtPause(e.pause) : "–"));
+      }
       li.appendChild(times);
 
-      var h = el("span","e-hours", fmtHU(mins/60));
-      h.appendChild(el("small", null, fmtHM(mins)));
+      var h = el("span","e-hours" + (e.sick ? " is-sick" : ""), fmtHU(mins/60));
+      h.appendChild(el("small", null, e.sick ? "zählt nicht" : fmtHM(mins)));
       li.appendChild(h);
 
       var del = el("button","e-del");
@@ -1070,7 +1129,7 @@ function armDelete(btn, key){
     var old = null;
     try{ old = deleteEntry(key); }
     catch(err){ toast("Löschen fehlgeschlagen – bitte die Seite neu laden."); return; }
-    if (old) toast("Eintrag vom " + fmtDateFull(key) + " gelöscht.", "Rückgängig", function(){ setEntry(key, old); toast("Eintrag wiederhergestellt."); });
+    if (old) toast(delMsg(key, old), "Rückgängig", function(){ setEntry(key, old); toast(restoreMsg(old)); });
     return;
   }
   document.querySelectorAll(".e-del.confirm").forEach(function(b){ b.classList.remove("confirm"); b.innerHTML = svg(ICON.trash, 15, 1.9); });
@@ -1088,6 +1147,7 @@ function buildText(kind){
   var keys = sortedKeys(S.y, S.m);
   var days = monthDays(S.y, S.m);
   var hours = monthMinutes(S.y, S.m) / 60;
+  var nSick = sickCount(S.y, S.m);
   var name = MONTHS[S.m] + " " + S.y;
   var L = [];
 
@@ -1096,16 +1156,23 @@ function buildText(kind){
     if (!keys.length) L.push("Keine Arbeitszeiten eingetragen.");
     keys.forEach(function(k){
       var e = days[k];
+      if (e.sick){ L.push(fmtDateFull(k) + " – krank"); return; }
       var line = fmtDateFull(k) + " – " + e.from + "–" + e.to + " Uhr";
       if (Number(e.pause) > 0) line += " (" + fmtPause(e.pause) + " Pause)";
       L.push(line);
     });
     L.push("", "Gesamtarbeitszeit: " + fmtH(hours) + " Stunden");
+    if (nSick) L.push("Krankheitstage: " + nSick);
   } else {
     L.push("Arbeitszeiten – " + name, "");
     if (!keys.length) L.push("Keine Arbeitszeiten eingetragen.");
     keys.forEach(function(k){
       var e = days[k], mins = durMin(e);
+      if (e.sick){
+        L.push(fmtDateFull(k) + " | krank | 0 h");
+        if (e.note) L.push("    Notiz: " + e.note);
+        return;
+      }
       var parts = [fmtDateFull(k), e.from + "–" + e.to + " Uhr"];
       if (Number(e.pause) > 0) parts.push(fmtPause(e.pause) + " Pause");
       parts.push(fmtH(mins/60) + " h");
@@ -1115,6 +1182,7 @@ function buildText(kind){
     var rest = S.limit - hours;
     L.push("", "--------------------------------", "");
     L.push("Gesamt: " + fmtH(hours) + " Stunden");
+    if (nSick) L.push("Krankheitstage: " + nSick);
     L.push("Limit: " + fmtH(S.limit) + " Stunden");
     L.push(rest >= 0
       ? "Verbleibend: " + fmtH(rest) + " Stunden"
@@ -1143,14 +1211,18 @@ function renderAll(){
 }
 
 /* ======================= Eintrags-Dialog ======================= */
-var sheet = null, sheetKey = null, sheetReturn = null;
+var sheet = null, sheetKey = null, sheetReturn = null, sheetMode = "work";
 
-function openSheet(key, returnFocus){
+/** mode: "work" = Arbeitszeit-Formular, "sick" = Krankmeldung. Ohne Angabe folgt er dem Eintrag. */
+function openSheet(key, returnFocus, mode){
   closeSheet(true);
   sheetKey = key;
   sheetReturn = returnFocus || null;
   var p = parseKey(key);
   var existing = (S.months[key.slice(0,7)] || {days:{}}).days[key] || null;
+  var work = (existing && !existing.sick) ? existing : null;
+  sheetMode = mode || (existing && existing.sick ? "sick" : "work");
+  var sickMode = sheetMode === "sick";
 
   var back = el("div","backdrop");
   back.addEventListener("mousedown", function(ev){ if (ev.target === back) closeSheet(); });
@@ -1160,27 +1232,52 @@ function openSheet(key, returnFocus){
   box.setAttribute("aria-modal","true");
   box.setAttribute("aria-labelledby","sheetTitle");
   box.tabIndex = -1;
-  box.innerHTML =
+  var head =
     '<div class="grab"></div>'+
     '<div class="sheet-head"><div>'+
       '<div class="sheet-date" id="sheetTitle"></div>'+
       '<div class="sheet-dow" id="sheetDow"></div>'+
-    '</div><button class="icon-btn" type="button" id="sheetClose" aria-label="Schließen">'+svg(ICON.close,17,2.2)+'</button></div>'+
-    '<div class="fields">'+
-      '<div class="f"><label for="fFrom">Von</label><input type="time" id="fFrom"></div>'+
-      '<div class="f"><label for="fTo">Bis</label><input type="time" id="fTo"></div>'+
-      '<div class="f wide"><label for="fPause">Pause in Minuten</label>'+
-        '<input type="number" id="fPause" min="0" max="720" step="5" inputmode="numeric">'+
-        '<div class="chips" id="pauseChips"></div></div>'+
-      '<div class="f wide"><label for="fNote">Notiz (optional)</label>'+
-        '<input type="text" id="fNote" maxlength="120" placeholder="z. B. Vertretung Spätschicht"></div>'+
-    '</div>'+
-    '<div class="calc" id="calcBox"><span class="calc-l">Arbeitszeit</span><span class="calc-v" id="calcV"></span></div>'+
-    '<div id="ledgerSlot"></div><div id="errSlot"></div>'+
-    '<div class="sheet-actions">'+
-      '<button class="btn btn-pri" type="button" id="fSave">Speichern</button>'+
-      (existing ? '<button class="btn btn-danger" type="button" id="fDel">Löschen</button>' : '')+
-    '</div>';
+    '</div><button class="icon-btn" type="button" id="sheetClose" aria-label="Schließen">'+svg(ICON.close,17,2.2)+'</button></div>';
+  var noteField =
+    '<div class="f wide"><label for="fNote">Notiz (optional)</label>'+
+      '<input type="text" id="fNote" maxlength="120" placeholder="'+
+      (sickMode ? 'z. B. Krankschreibung bis Freitag' : 'z. B. Vertretung Spätschicht')+'"></div>';
+
+  if (sickMode){
+    box.innerHTML = head +
+      '<div class="sick-card"><span class="sick-ic">'+svg(ICON.sick,20,2.1)+'</span><div>'+
+        '<div class="sick-t">Krankgemeldet</div>'+
+        '<div class="sick-d">Dieser Tag zählt 0 Stunden und belastet dein Limit nicht.</div>'+
+      '</div></div>'+
+      '<div class="fields">'+noteField+'</div>'+
+      '<div id="errSlot"></div>'+
+      '<div class="sheet-actions">'+
+        '<button class="btn btn-pri" type="button" id="fSave">Speichern</button>'+
+        '<button class="btn btn-danger" type="button" id="fDel" aria-label="Krankmeldung zurücknehmen">Zurücknehmen</button>'+
+      '</div>'+
+      '<div class="sheet-alt"><button class="btn" type="button" id="fToWork">Doch gearbeitet? Arbeitszeit eintragen</button></div>';
+  } else {
+    box.innerHTML = head +
+      '<div class="fields">'+
+        '<div class="f"><label for="fFrom">Von</label><input type="time" id="fFrom"></div>'+
+        '<div class="f"><label for="fTo">Bis</label><input type="time" id="fTo"></div>'+
+        '<div class="f wide"><label for="fPause">Pause in Minuten</label>'+
+          '<input type="number" id="fPause" min="0" max="720" step="5" inputmode="numeric">'+
+          '<div class="chips" id="pauseChips"></div></div>'+
+        noteField+
+      '</div>'+
+      '<div class="calc" id="calcBox"><span class="calc-l">Arbeitszeit</span><span class="calc-v" id="calcV"></span></div>'+
+      '<div id="ledgerSlot"></div><div id="errSlot"></div>'+
+      '<div class="sheet-actions">'+
+        '<button class="btn btn-pri" type="button" id="fSave">Speichern</button>'+
+        (existing ? '<button class="btn btn-danger" type="button" id="fDel">Löschen</button>' : '')+
+      '</div>'+
+      (existing && existing.sick ? '' :
+        '<div class="sheet-alt">'+
+          '<button class="btn btn-sick" type="button" id="fSick">'+svg(ICON.sick,17,2.1)+'Krank melden</button>'+
+          '<div class="alt-hint" id="sickHint"></div>'+
+        '</div>');
+  }
 
   back.appendChild(box);
   $("sheetSlot").appendChild(back);
@@ -1188,39 +1285,73 @@ function openSheet(key, returnFocus){
 
   $("sheetTitle").textContent = p.d + ". " + MONTHS[p.m] + " " + p.y;
   $("sheetDow").textContent = DOW_L[mondayIndex(p.y,p.m,p.d)] + " · KW " + isoWeek(p.y,p.m,p.d);
+  // Notizen bleiben bei ihrer Art: eine Krank-Notiz landet nie in der Arbeitszeit und umgekehrt.
+  var own = sickMode ? (existing && existing.sick ? existing : null) : work;
+  $("fNote").value = own ? (own.note || "") : "";
 
-  $("fFrom").value  = existing ? (existing.from || "") : "13:00";
-  $("fTo").value    = existing ? (existing.to   || "") : "17:00";
-  $("fPause").value = existing ? String(Number(existing.pause) || 0) : "0";
-  $("fNote").value  = existing ? (existing.note || "") : "";
+  if (!sickMode){
+    $("fFrom").value  = work ? (work.from || "") : "13:00";
+    $("fTo").value    = work ? (work.to   || "") : "17:00";
+    $("fPause").value = work ? String(Number(work.pause) || 0) : "0";
 
-  var chips = $("pauseChips");
-  [0,15,30,45,60].forEach(function(v){
-    var c = el("button","chip", v === 0 ? "keine" : String(v));
-    c.setAttribute("aria-label", v === 0 ? "Keine Pause" : v + " Minuten Pause");
-    c.type = "button";
-    c.addEventListener("click", function(){ $("fPause").value = String(v); updateCalc(); });
-    chips.appendChild(c);
-  });
+    var chips = $("pauseChips");
+    [0,15,30,45,60].forEach(function(v){
+      var c = el("button","chip", v === 0 ? "keine" : String(v));
+      c.setAttribute("aria-label", v === 0 ? "Keine Pause" : v + " Minuten Pause");
+      c.type = "button";
+      c.addEventListener("click", function(){ $("fPause").value = String(v); updateCalc(); });
+      chips.appendChild(c);
+    });
 
-  ["fFrom","fTo","fPause","fNote"].forEach(function(id){
-    $(id).addEventListener("input", updateCalc);
-    $(id).addEventListener("change", updateCalc);
-  });
+    ["fFrom","fTo","fPause","fNote"].forEach(function(id){
+      $(id).addEventListener("input", updateCalc);
+      $(id).addEventListener("change", updateCalc);
+    });
+    if ($("sickHint")) $("sickHint").textContent = work
+      ? "Ersetzt die eingetragene Arbeitszeit " + work.from + "–" + work.to + ". Rückgängig ist möglich."
+      : "Der Tag wird als krank eingetragen und zählt 0 Stunden.";
+    if ($("fSick")) $("fSick").addEventListener("click", markSick);
+  } else {
+    $("fToWork").addEventListener("click", function(){ openSheet(key, sheetReturn, "work"); });
+  }
+
   $("sheetClose").addEventListener("click", function(){ closeSheet(); });
-  $("fSave").addEventListener("click", saveSheet);
+  $("fSave").addEventListener("click", sickMode ? saveSick : saveSheet);
   if ($("fDel")) $("fDel").addEventListener("click", function(){
     var old, k = sheetKey;
     try{ old = deleteEntry(sheetKey); }
     catch(err){ showSheetError(err); return; }
     closeSheet();
-    if (old) toast("Eintrag vom " + fmtDateFull(k) + " gelöscht.", "Rückgängig", function(){ setEntry(k, old); toast("Eintrag wiederhergestellt."); });
+    if (old) toast(delMsg(k, old), "Rückgängig", function(){ setEntry(k, old); toast(restoreMsg(old)); });
   });
   box.addEventListener("keydown", onSheetKey);
 
-  updateCalc();
-  if (window.matchMedia && window.matchMedia("(pointer:fine)").matches) $("fFrom").focus();
+  if (!sickMode) updateCalc();
+  if (!sickMode && window.matchMedia && window.matchMedia("(pointer:fine)").matches) $("fFrom").focus();
   else box.focus();
+}
+
+/** Ein Tipp genügt: Tag als krank speichern, Dialog schließen, Rückgängig anbieten. */
+function markSick(){
+  var k = sheetKey, mk = k.slice(0,7);
+  var cur = (S.months[mk] && S.months[mk].days) ? S.months[mk].days[k] : null;
+  var prev = cur ? cloneEntry(cur) : null;
+  var note = $("fNote") ? $("fNote").value.trim() : "";
+  if (cur && !cur.sick && note === (cur.note || "")) note = "";   // alte Arbeits-Notiz nicht übernehmen
+  try{ setEntry(k, { sick:true, from:"", to:"", pause:0, note:note }); }
+  catch(err){ showSheetError(err); return; }
+  closeSheet();
+  toast(fmtDateShort(k) + " krankgemeldet – zählt 0 Stunden.", "Rückgängig", function(){
+    if (prev) setEntry(k, prev); else deleteEntry(k);
+    toast(prev ? "Krankmeldung zurückgenommen, Arbeitszeit wiederhergestellt." : "Krankmeldung zurückgenommen.");
+  });
+}
+function saveSick(){
+  var k = sheetKey;
+  try{ setEntry(k, { sick:true, from:"", to:"", pause:0, note:$("fNote").value.trim() }); }
+  catch(err){ showSheetError(err); return; }
+  closeSheet();
+  toast("Gespeichert: " + fmtDateShort(k) + " krank.");
 }
 
 function closeSheet(silent){
@@ -1235,7 +1366,7 @@ function closeSheet(silent){
 
 function onSheetKey(ev){
   if (ev.key === "Escape"){ ev.preventDefault(); closeSheet(); return; }
-  if (ev.key === "Enter" && ev.target.tagName === "INPUT"){ ev.preventDefault(); saveSheet(); return; }
+  if (ev.key === "Enter" && ev.target.tagName === "INPUT"){ ev.preventDefault(); if (sheetMode === "sick") saveSick(); else saveSheet(); return; }
   if (ev.key !== "Tab") return;
   var f = sheet.querySelectorAll('button, input, [tabindex]:not([tabindex="-1"])');
   if (!f.length) return;

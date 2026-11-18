@@ -11,6 +11,10 @@ Die ganze App liegt in **`index.html`** – das ist zugleich die Quelle des ver�
 - **Monatslimit** mit Balken aus 43 Blöcken – ein Block = eine Stunde des Kontingents.
   Farbstufen: bis 70 % unkritisch · 70–90 % Warnung · 90–100 % fast voll · darüber Überschreitung.
 - **Warnung vor dem Speichern**, wenn ein Eintrag das Limit sprengen würde (Bisher / Neuer Eintrag / Danach / Limit / Überschreitung). Speichern bleibt möglich.
+- **Krank melden**: im Tagesdialog mit einem Tipp. Der Tag wird violett markiert, zählt 0 Stunden
+  und belastet das Limit nicht. Eine vorher eingetragene Arbeitszeit wird ersetzt (mit Rückgängig).
+  Krankheitstage erscheinen in Kalender, Monatsübersicht, Kennzahlen und im Kopiertext.
+  „Doch gearbeitet?“ macht aus einem Krankheitstag wieder einen Arbeitstag.
 - **Monatsübersicht** als Liste mit Gesamt- und Restsumme, Einträge bearbeiten und löschen (mit Rückgängig).
 - **Kopiertext** in zwei Formaten (kurz für WhatsApp/E-Mail, ausführlich als Export) – immer nur der ausgewählte Monat.
 - **Einstellungen**: Stundenlimit änderbar, ohne gespeicherte Zeiten zu verändern.
@@ -37,7 +41,8 @@ alles unverändert rein lokal weiter; das Statusfeld oben rechts zeigt `lokal` b
 
 ```
 settings/app        { limit: 43, updatedAt }
-months/2026-09      { days: { "2026-09-04": { from, to, pause, note, t } },
+months/2026-09      { days: { "2026-09-04": { from, to, pause, note, t },
+                              "2026-09-08": { sick: true, from: "", to: "", pause: 0, note, t } },
                       del:  { "2026-09-05": t },
                       updatedAt }
 ```
